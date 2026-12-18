@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karim Attya — Machine Learning & Data Analysis</title>
+<meta name="description" content="Four projects by Karim Attya, an AI and Data Science student at Zagazig University. Explore FIFA player values, customer churn, café sales and heart failure outcomes.">
+<meta name="theme-color" content="#f8f8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect rx='8' width='40' height='40' fill='%232535b9'/%3E%3Cpath stroke='white' stroke-width='5' d='M10 30V20M20 30V6M30 30V13'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#121931;--blue:#2539b5;--paper:#f8f8f4;--rule:#ced1d6;--muted:#50596b;--lime:#dcfa91;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+button,summary,input{cursor:pointer}button{font:inherit}a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f58a2b;outline-offset:4px}
+.wrap{max-width:1250px;width:88%;margin:auto}header,nav,.brand,.actions,.section-title,.charthead,.data,.footer,.links,.toggle{display:flex;align-items:center}
+header{justify-content:space-between;padding:26px 0;border-bottom:1px solid var(--rule)}
+.brand{gap:11px;font-weight:700;font-size:18px;letter-spacing:-.6px}.brand:hover{text-decoration:none}.brand svg{width:33px}
+nav{gap:clamp(18px,3.3vw,52px);font-size:15px}nav a:last-child,.link{color:var(--blue);font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:6%;padding:clamp(58px,6.3vw,100px) 0}
+.eyebrow,.tag,.index,.charthead,.data span,.figure-note{font:12px/1.45 var(--mono);letter-spacing:1.15px;text-transform:uppercase}
+.eyebrow,.index{color:var(--blue);font-weight:600}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:24px;height:2px;background:currentColor}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(68px,7.75vw,113px);letter-spacing:-.075em;line-height:1.12;margin:16px 0 20px}h1 i{color:var(--blue)}
+.bio{font-size:clamp(17px,1.35vw,20px);line-height:1.6;color:var(--muted);max-width:490px}
+.actions{gap:28px;margin-top:32px;font-size:15px}.primary{padding:14px 21px;background:var(--ink);color:white;border-radius:6px;font-weight:bold}.primary:hover{color:white;background:var(--blue);text-decoration:none}.primary span{margin-left:12px}
+figure{background:#2339b8;color:white;position:relative;overflow:hidden;border-radius:14px;padding:clamp(20px,2.3vw,36px);box-shadow:0 10px 18px -16px #12258166}
+.charthead,.data,.section-title,.footer,.toggle{justify-content:space-between}.charthead{color:#dce0ff;gap:8px}.charthead span:first-child{color:var(--lime)}figure h2{font-size:clamp(24px,2.4vw,37px);letter-spacing:-.04em;line-height:1.22;margin:12px 0 6px}
+#plot{width:100%;display:block;touch-action:pan-y;cursor:crosshair;overflow:visible}
+.data{gap:6px;border-top:1px solid #ffffff42;padding:15px 0 9px}.data strong{font:26px var(--serif);letter-spacing:-1px;display:block;font-variant-numeric:tabular-nums}.data span{color:#dee3ff;font-size:10px;display:block;letter-spacing:.8px}.data div:nth-child(2){color:var(--lime)}.data div:last-child{text-align:right}
+input{width:100%;margin:8px 0 5px;accent-color:var(--lime);height:12px}figure label{display:block;font-size:12px;color:#e0e6ff}
+section[id]{scroll-margin-top:30px}.section-title{padding:0 0 21px;border-bottom:1px solid var(--ink);align-items:baseline}h2{font-size:clamp(40px,4vw,58px);letter-spacing:-.055em;line-height:1.1}.section-title a{font-size:14px}
+details{border-bottom:1px solid var(--rule)}summary{list-style:none;display:grid;align-items:center;gap:22px;grid-template-columns:38px 1fr auto 39px;padding:25px 0}summary::-webkit-details-marker{display:none}
+summary .name{font-size:clamp(21px,2.2vw,32px);font-weight:500;letter-spacing:-.045em;line-height:1.23}summary:hover .name,details[open] .name{color:var(--blue)}
+.tag{color:var(--muted);letter-spacing:.65px;font-size:11px}
+.symbol{border:1px solid #aeb5c8;border-radius:50%;display:grid;place-items:center;width:36px;height:36px;font:23px/1 Arial;transition:.2s}
+details[open] .symbol{background:var(--blue);color:white;border-color:var(--blue);transform:rotate(45deg)}
+.study{display:grid;grid-template-columns:1.15fr 1fr;gap:8%;margin:0 0 32px 60px;align-items:center}
+.study p,.about p{color:var(--muted);max-width:65ch}.study p+p{margin-top:10px}.study a{margin-top:16px;display:inline-block;font-size:15px}
+.result{background:#e9edfb;border-radius:10px;padding:22px 25px}.result strong{font:43px var(--serif);color:var(--blue);letter-spacing:-.04em;display:block}.result small{color:var(--muted);font-size:14px}.result .figure-note{color:#485179;margin-bottom:6px;font-size:11px}
+.matrix{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:5px;text-align:center;align-items:center;font-size:13px}.matrix b{background:#cdd6fc;border-radius:4px;font-size:20px;padding:10px 2px}.matrix b.hit{background:var(--blue);color:white}.matrix span:first-child{font-size:11px;color:var(--muted)}
+.toggle{gap:6px;margin-bottom:12px}.toggle button{font-size:13px;color:var(--blue);border:1px solid var(--blue);flex:1;border-radius:4px;padding:7px 0;background:transparent}.toggle button[aria-pressed=true]{color:white;background:var(--blue)}
+.bar{display:grid;grid-template-columns:70px 1fr 55px;align-items:center;gap:9px;font-size:13px;margin:4px 0}.bar i{background:var(--blue);height:10px;border-radius:0 2px 2px 0}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.about{display:grid;grid-template-columns:.8fr 1.25fr;gap:8%;padding:75px 0}.about h2{margin-top:15px}.about p{font-size:17px;margin-bottom:16px}.about p:last-child{margin-bottom:0}.about b{color:var(--ink)}
+footer{background:var(--ink);color:white}.footer{padding:43px 0;gap:24px}.footer h2{font-size:34px}.links{gap:24px}.footer a:hover{color:var(--lime)}.footer small{color:#bdc5df}
+@media(max-width:930px){.wrap{width:90%}.hero{gap:4%}h1{font-size:7.9vw}.eyebrow{font-size:10px;letter-spacing:.5px}.actions{gap:18px}.study{gap:5%;margin-left:0}.tag{font-size:10px}.charthead{font-size:10px}.data strong{font-size:23px}}
+@media(max-width:760px){.wrap{width:89%}header{padding:19px 0}.brand{font-size:16px;gap:7px}.brand svg{width:28px}nav{gap:16px;font-size:14px}nav a:nth-child(2){display:none}.hero,.about,.study{grid-template-columns:1fr;gap:30px}.hero{padding:44px 0 52px}h1{font-size:clamp(53px,14.7vw,90px);margin:14px 0}.bio{max-width:100%}.actions{margin-top:22px}figure{padding:22px}.section-title h2{font-size:36px}.section-title a{font-size:13px}.section-title{padding-bottom:14px}.tag{grid-row:2;grid-column:2}.symbol{grid-area:1/3/3/4;height:31px;width:31px}summary{grid-template-columns:21px 1fr 32px;gap:6px 9px;padding:20px 0}.study{gap:18px;margin:0 0 22px}.about{padding:46px 0 52px;gap:18px}.footer{align-items:flex-start;flex-direction:column}.result{padding:18px}.charthead{font-size:10px;letter-spacing:.5px}.data span{font-size:9px}.links{font-size:15px}.section-title{gap:12px}.about h2{font-size:35px}}
+@media(max-width:390px){.brand{font-size:0;gap:0}nav a:nth-child(2){display:inline}.section-title h2{font-size:31px}figure{padding:16px}.result{padding:13px}.data strong{font-size:21px}.hero .eyebrow:before{width:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.symbol{transition:none}}
+</style>
+</head>
+<body id="top">
+<header class="wrap"><a class="brand" href="#top" aria-label="Karim Attya home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2539b5"/><path stroke="#fff" stroke-width="4" d="M9 27V18M18 27V7M27 27V13"/></svg>Karim Attya</a><nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="https://www.linkedin.com/in/karim-al-gamal-849645387/">LinkedIn ↗</a></nav></header>
+<main class="wrap">
+<section class="hero" aria-label="Introduction">
+<div><div class="eyebrow">Machine learning &amp; data analysis</div>
+<h1>Karim Attya<i>.</i></h1>
+<p class="bio">I study AI and Data Science at Zagazig University. My projects explore questions like how player ratings relate to value and which customers a churn model misses.</p>
+<div class="actions"><a class="primary" href="#projects">Explore my work <span>↓</span></a><a class="link" href="https://github.com/karimalgamal-source">GitHub ↗</a></div></div>
+<figure aria-labelledby="chart-title">
+<div class="charthead"><span>FIFA 19</span><span>Ratings 60–90</span></div>
+<h2 id="chart-title">Player rating vs. value</h2>
+<svg id="plot" viewBox="0 0 468 194" role="img" aria-label="Median in-game value rises from 0.29 at a rating of 60 to 68 at 90, in dataset units. Shading marks the middle half of values."></svg>
+<div class="data" aria-live="polite"><div><span>Rating</span><strong id="rating">80</strong></div><div><span>Median value</span><strong id="median">14.0</strong></div><div><span>Players</span><strong id="count">141</strong></div></div>
+<input type="range" min="60" max="90" step="1" value="80" id="slider" aria-label="Player rating"><label for="slider">Move the slider to explore values in the dataset’s original units.</label>
+</figure>
+</section>
+<section id="projects"><div class="section-title"><h2>Selected work</h2><a class="link" href="https://github.com/karimalgamal-source/ml-portfolio">All notebooks ↗</a></div>
+<details open id="fifa"><summary><span class="index">01</span><span class="name">FIFA 19 player valuation</span><span class="tag">Polynomial regression</span><span class="symbol" aria-hidden="true">+</span></summary>
+<div class="study"><div><p>How much does a player’s rating explain? The chart above shows the median and middle 50% of recorded values for each rating. My model also used age, club, position and other player attributes.</p><p>I split 17,907 complete records before encoding club, nationality and position, then added second-degree terms to capture interactions between features.</p><a class="link" href="https://github.com/karimalgamal-source/ml-portfolio/blob/main/fifa-player-value.ipynb">Read the Python notebook ↗</a></div>
+<div class="result"><div class="figure-note">Held-out test set</div><strong>R² = 0.892</strong><small>3,582 players from the same edition of FIFA. This measures how closely the predictions fit in-game values, not real transfer fees.</small></div></div></details>
+<details id="churn"><summary><span class="index">02</span><span class="name">Bank customer churn</span><span class="tag">Logistic regression</span><span class="symbol" aria-hidden="true">+</span></summary>
+<div class="study"><div><p>Most customers stayed. I used class weights to give examples of customers who left more influence during training.</p><p>On 2,000 test records, the model caught 276 of 393 departures but flagged 453 customers who stayed. That means 70% recall and 38% precision, a trade-off that matters if every outreach call costs money.</p><a class="link" href="https://github.com/karimalgamal-source/ml-portfolio/blob/main/bank-churn.ipynb">Read the Python notebook ↗</a></div>
+<div class="result"><div class="figure-note">Confusion matrix · 2,000 customers</div><div class="matrix"><span>Actual ↓</span><span>Pred. stay</span><span>Pred. leave</span><span>Stayed</span><b class="hit">1,154</b><b>453</b><span>Left</span><b>117</b><b class="hit">276</b></div></div></div></details>
+<details id="cafe"><summary><span class="index">03</span><span class="name">Café sales analysis</span><span class="tag">Data cleaning &amp; analysis</span><span class="symbol" aria-hidden="true">+</span></summary>
+<div class="study"><div><p>Which product leads the menu? Coffee appeared in the most transactions, but salad brought in more than twice as much revenue.</p><p>I recovered missing prices and quantities from menu prices and transaction totals. I kept 9,064 of 10,000 records after checking that each total matched the unit price times the quantity.</p><a class="link" href="https://github.com/karimalgamal-source/ml-portfolio/blob/main/cafe-sales.ipynb">Read the Python notebook ↗</a></div>
+<div class="result"><div class="toggle" role="group" aria-label="Sort café items by"><button type="button" id="tx" aria-pressed="true">Transactions</button><button type="button" id="rev" aria-pressed="false">Revenue</button></div><div id="bars" aria-live="polite"></div></div></div></details>
+<details id="heart"><summary><span class="index">04</span><span class="name">Heart failure outcomes</span><span class="tag">XGBoost classification</span><span class="symbol" aria-hidden="true">+</span></summary>
+<div class="study"><div><p>My first model used follow-up duration, a value known only after observation. I removed it to avoid leaking future information and tested XGBoost on a stratified sample of 60 records.</p><p>All 299 patients already had heart failure. The label recorded death during follow-up, and observation periods varied. This small retrospective study cannot guide clinical decisions.</p><a class="link" href="https://github.com/karimalgamal-source/ml-portfolio/blob/main/heart-failure-outcomes.ipynb">Read the Python notebook ↗</a></div>
+<div class="result"><div class="figure-note">Test set · 60 records</div><strong>8 of 19</strong><small>The classifier identified 8 deaths and missed 11. Overall accuracy of 72% alone hides that gap.</small></div></div></details>
+</section>
+<section id="about" class="about"><div><div class="eyebrow">Background</div><h2>About me</h2></div><div><p>I’m studying for a <b>B.Sc. in Artificial Intelligence and Data Science</b> at Zagazig University, with graduation expected in 2029. I’m looking for opportunities in machine learning and data analysis.</p>
+<p>I’m taking Machine Learning for Data Analysis at NTI and studying cloud services and AI with Huawei. I also participate in Google Developer Groups activities and have competed in ICPC programming contests.</p>
+<p><b>Tools I use</b> &nbsp; Python, SQL, C++, pandas, NumPy, scikit-learn, XGBoost, Matplotlib, Seaborn, Git and Ubuntu.</p></div></section>
+</main>
+<footer id="contact"><div class="wrap footer"><div><h2>Get in touch</h2><small>Karim Attya · Open to internships</small></div><div class="links"><a href="https://www.linkedin.com/in/karim-al-gamal-849645387/">LinkedIn ↗</a><a href="https://github.com/karimalgamal-source">GitHub ↗</a><a href="#top">Top ↑</a></div></div></footer>
+<script>
+const rows=[[60,644,0.23,0.29,0.375],[61,702,0.27,0.35,0.425],[62,825,0.3,0.375,0.45],[63,991,0.35,0.425,0.525],[64,1079,0.425,0.525,0.625],[65,1030,0.475,0.6,0.725],[66,1150,0.525,0.7,0.85],[67,1101,0.625,0.825,0.975],[68,1015,0.725,0.925,1.1],[69,951,0.825,1.1,1.3],[70,870,1.4,1.8,2.2],[71,771,1.8,2.4,2.8],[72,741,2.5,3.2,3.9],[73,594,3.1,3.9,4.8],[74,526,4.4,5.5,6.5],[75,488,5,6.5,8],[76,371,6,7.5,9],[77,300,7,9,10.5],[78,166,9.5,11,13],[79,169,10,12.5,15],[80,141,11.5,14,17],[81,93,15.5,18,21.5],[82,94,18,21.5,26],[83,70,20.25,26.25,31.375],[84,45,24,29.5,34],[85,33,28.5,37,40.5],[86,22,37.125,44.25,51.5],[87,13,38,46.5,57],[88,17,43,59.5,69.5],[89,11,52.5,60,71.25],[90,5,60,68,76.5]];
+const byId=s=>document.getElementById(s),plot=byId('plot'),slider=byId('slider');
+const x=r=>31+(r-60)*14, y=v=>163-v*1.87, points=k=>rows.map(a=>x(a[0])+','+y(a[k]));
+let svg='<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#b2c7ff" stop-opacity=".32"/><stop offset="1" stop-color="#b2c7ff" stop-opacity=".02"/></linearGradient></defs>';
+for(let v=0;v<=80;v+=20)svg+='<path stroke="#ffffff36" stroke-dasharray="3 4" d="M31 '+y(v)+'H451"/><text fill="#d7ddff" font-size="12" x="2" y="'+(y(v)+4)+'">'+v+'</text>';
+for(let r=60;r<=90;r+=5)svg+='<text fill="#d7ddff" font-size="12" text-anchor="middle" x="'+x(r)+'" y="185">'+r+'</text>';
+svg+='<polygon points="31,163 '+points(3).join(' ')+' 451,163" fill="url(#fade)"/><polygon points="'+points(2).concat(points(4).reverse()).join(' ')+'" fill="#a1c8ff66"/><polyline points="'+points(3).join(' ')+'" fill="none" stroke="#dcfa91" stroke-linejoin="round" stroke-width="3"/>';
+svg+=rows.map(a=>'<circle cx="'+x(a[0])+'" cy="'+y(a[3])+'" r="2.2" fill="#dcfa91"/>').join('');
+plot.innerHTML=svg+'<g id="focus"><path id="guide" stroke="#eef4ff" stroke-dasharray="3 4"/><circle id="marker" fill="#dcfa91" stroke="#2539b5" stroke-width="3" r="7"/></g>';
+function show(r){
+ const a=rows[r-60],mid=a[3].toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:3});
+ byId('rating').textContent=r;byId('median').textContent=mid;byId('count').textContent=a[1].toLocaleString('en-US');
+ byId('guide').setAttribute('d','M'+x(r)+' 12V163');byId('marker').setAttribute('cx',x(r));byId('marker').setAttribute('cy',y(a[3]));
+ slider.value=r;slider.setAttribute('aria-valuetext','Rating '+r+', median value '+mid+' across '+a[1]+' players');
+}
+slider.oninput=()=>show(Number(slider.value));show(80);
+plot.onpointermove=plot.onpointerdown=e=>{const b=plot.getBoundingClientRect();show(Math.max(60,Math.min(90,60+Math.round(((e.clientX-b.left)*468/b.width-31)/14))))};
+const sales=[['Coffee',1241,7532],['Salad',1214,18220],['Cookie',1149,3427],['Tea',1141,5161.5],['Juice',1121,10023],['Cake',1081,9834],['Sandwich',1071,13068],['Smoothie',1046,12776]];
+function rank(k){let sorted=[...sales].sort((a,b)=>b[k]-a[k]);byId('tx').setAttribute('aria-pressed',k===1);byId('rev').setAttribute('aria-pressed',k===2);byId('bars').innerHTML=sorted.map(a=>'<div class="bar"><span>'+a[0]+'</span><i style="width:'+100*a[k]/sorted[0][k]+'%"></i><span>'+a[k].toLocaleString('en-US')+'</span></div>').join('')}
+byId('tx').onclick=()=>rank(1);byId('rev').onclick=()=>rank(2);rank(1);
+function openStudy(){let d=byId(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true}window.addEventListener('hashchange',openStudy);openStudy();
+</script>
+</body></html>
